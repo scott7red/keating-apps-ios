@@ -96,9 +96,9 @@
   },
   {
     "id": "firstsip",
-    "name": "FirstSip: GLP-1 Pill Tracker",
+    "name": "FirstSip: GLP-1 Pill Timer",
     "displayName": "FirstSip",
-    "bundleId": "com.keatingkonsultancy.firstsip",
+    "bundleId": "com.keatingapps.firstsip",
     "sku": "firstsip",
     "background": "#fff8f1",
     "permissions": {},

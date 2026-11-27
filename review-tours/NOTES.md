@@ -76,3 +76,7 @@ One app at a time; Test Lab dropped (coordinator decision).
   session and the purchase-sheet helpers moved to `Tour.swift` for the tool apps. The tool tours still predate the
   tool apps' in-app purchases: they have no paywall or Restore Purchases step and no `storekit`, and BRRR's Markets
   step now meets the Pro lock on the free plan.
+- Nov 27 (later): FirstSip moved to a new App Store Connect record, "FirstSip: GLP-1 Pill Timer", with bundle ID
+  com.keatingapps.firstsip and new product IDs (com.keatingapps.firstsip.premium.monthly, .premium.yearly, .lifetime;
+  iap-products.json, so storekit.mjs uses them). Its video is named "FirstSip - GLP-1 Pill Timer - App Review.mp4".
+  FoundLocal joined apps.json (free, nothing to buy) with no tour yet: plan.mjs leaves it out of all / tools.

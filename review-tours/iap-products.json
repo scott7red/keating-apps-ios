@@ -1,5 +1,5 @@
 {
-  "note": "Every in-app purchase and subscription of the iPhone apps. The four exam coaches sell nothing in the app since November 2026 (paid downloads, every exam included); their 22 old per-exam products are listed under retiredExamProducts, to be removed from sale in App Store Connect. Tools: free download with a subscription group (monthly and/or yearly, 7-day free trial on yearly only, as an Apple introductory offer) plus a lifetime non-consumable that unlocks the same features. All prices are Apple price points in USD with the United States as base territory and the only availability. Family Sharing is off on every product. Display name 30 characters or fewer, description 45 or fewer.",
+  "note": "Every in-app purchase and subscription of the iPhone apps. The four exam coaches sell nothing in the app since November 2026 (paid downloads, every exam included); their 22 old per-exam products are listed under retiredExamProducts, to be removed from sale in App Store Connect. Tools: free download with a subscription group (monthly and/or yearly, 7-day free trial on yearly only, as an Apple introductory offer) plus a lifetime non-consumable that unlocks the same features. All prices are Apple price points in USD with the United States as base territory and the only availability. Family Sharing is off on every product. Display name 30 characters or fewer, description 45 or fewer. FirstSip moved to a new App Store Connect record in November 2026 (bundle ID com.keatingapps.firstsip, new product IDs); the old record's three products are listed under retiredProducts.",
   "products": [
     {
       "appId": "tidyquote",
@@ -81,8 +81,8 @@
     },
     {
       "appId": "firstsip",
-      "bundleId": "com.keatingkonsultancy.firstsip",
-      "productId": "com.keatingkonsultancy.firstsip.premium.monthly",
+      "bundleId": "com.keatingapps.firstsip",
+      "productId": "com.keatingapps.firstsip.premium.monthly",
       "type": "auto-renewable subscription",
       "subscriptionGroup": "FirstSip Premium",
       "period": "ONE_MONTH",
@@ -97,8 +97,8 @@
     },
     {
       "appId": "firstsip",
-      "bundleId": "com.keatingkonsultancy.firstsip",
-      "productId": "com.keatingkonsultancy.firstsip.premium.yearly",
+      "bundleId": "com.keatingapps.firstsip",
+      "productId": "com.keatingapps.firstsip.premium.yearly",
       "type": "auto-renewable subscription",
       "subscriptionGroup": "FirstSip Premium",
       "period": "ONE_YEAR",
@@ -113,8 +113,8 @@
     },
     {
       "appId": "firstsip",
-      "bundleId": "com.keatingkonsultancy.firstsip",
-      "productId": "com.keatingkonsultancy.firstsip.lifetime",
+      "bundleId": "com.keatingapps.firstsip",
+      "productId": "com.keatingapps.firstsip.lifetime",
       "type": "non-consumable",
       "referenceName": "FirstSip Premium Lifetime",
       "displayName": "FirstSip Premium Lifetime",
@@ -221,6 +221,32 @@
       "unlocks": "same as BRRR Pro"
     }
   ],
+  "retiredProducts": {
+    "note": "Products of App Store Connect records that are no longer used. FirstSip: the old record (Apple ID 6823850100, bundle ID com.keatingkonsultancy.firstsip, removed in October 2026) could not be restored because its name had been taken while it was removed, so FirstSip moved to a new record, FirstSip: GLP-1 Pill Timer (bundle ID com.keatingapps.firstsip). These three products belong to the old record. They were never submitted or sold, and the app does not use them. Same names, types, prices and trial as their replacements under products.",
+    "products": [
+      {
+        "appId": "firstsip",
+        "bundleId": "com.keatingkonsultancy.firstsip",
+        "productId": "com.keatingkonsultancy.firstsip.premium.monthly",
+        "type": "auto-renewable subscription",
+        "replacedBy": "com.keatingapps.firstsip.premium.monthly"
+      },
+      {
+        "appId": "firstsip",
+        "bundleId": "com.keatingkonsultancy.firstsip",
+        "productId": "com.keatingkonsultancy.firstsip.premium.yearly",
+        "type": "auto-renewable subscription",
+        "replacedBy": "com.keatingapps.firstsip.premium.yearly"
+      },
+      {
+        "appId": "firstsip",
+        "bundleId": "com.keatingkonsultancy.firstsip",
+        "productId": "com.keatingkonsultancy.firstsip.lifetime",
+        "type": "non-consumable",
+        "replacedBy": "com.keatingapps.firstsip.lifetime"
+      }
+    ]
+  },
   "retiredExamProducts": [
     {
       "appId": "real-estate-exam-prep",

@@ -14,8 +14,12 @@ const attach = manual ? process.env.IN_ATTACH === 'true' : run.attach === true
 const debug = manual ? process.env.IN_DEBUG === 'true' : run.debug === true
 
 const ids = new Set()
+// all / tools / exams take only the apps that have a tour (FoundLocal has none yet); an app named
+// on its own must have one.
+const untoured = registry.filter((a) => !tours[a.id]).map((a) => a.id)
+if (untoured.length) console.error(`No tour yet, so all / tools / exams leave out: ${untoured.join(', ')}`)
 for (const w of String(appsText || '').split(/[\s,]+/).filter(Boolean)) {
-  const pick = (f) => registry.filter(f).forEach((a) => ids.add(a.id))
+  const pick = (f) => registry.filter((a) => f(a) && tours[a.id]).forEach((a) => ids.add(a.id))
   if (w === 'all') pick(() => true)
   else if (w === 'tools') pick((a) => a.kind === 'tool')
   else if (w === 'exams') pick((a) => a.kind === 'exam')

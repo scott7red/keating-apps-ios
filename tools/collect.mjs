@@ -20,8 +20,8 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 // never links a plugin it does not use (an unused location plugin would still need a usage string).
 const FILES = ['@capacitor/share', '@capacitor/filesystem']
 
-// Every tool app sells its paid plan (monthly/yearly subscription and a lifetime purchase) through
-// StoreKit 2, so each one links the purchases plugin too (see each app's src/lib/iap.ts).
+// Every tool app except FoundLocal sells its paid plan (monthly/yearly subscription and a lifetime
+// purchase) through StoreKit 2, so it links the purchases plugin too (see the app's src/lib/iap.ts).
 const IAP = '@capgo/native-purchases'
 // BRRR asks only for location while the app is in use. Apple's upload check still asks for the
 // "Always and When In Use" text whenever the location plugin's code can request it, so it is set too;
@@ -36,7 +36,10 @@ const TOOLS = {
     },
   },
   shiftledger: { plugins: [...FILES, IAP] },
-  firstsip: { plugins: [...FILES, '@capacitor/local-notifications', IAP] },
+  // FirstSip's first App Store Connect record (com.keatingkonsultancy.firstsip) could not be restored
+  // after it was removed, so since November 2026 it is a new record, "FirstSip: GLP-1 Pill Timer", with
+  // its own bundle ID. Its product IDs start with it (com.keatingapps.firstsip.premium.monthly, ...).
+  firstsip: { bundleId: 'com.keatingapps.firstsip', plugins: [...FILES, '@capacitor/local-notifications', IAP] },
   minutebank: { plugins: [...FILES, '@capacitor/local-notifications', IAP] },
   // FoundLocal: free, no in-app purchases yet, so no purchases plugin. Its website check calls
   // Google's PageSpeed Insights API with fetch(); no plugin or permission is needed for that.
@@ -64,7 +67,8 @@ const EXAM_APPS = {
   'pilot-drone-exam-prep': 'com.keatingkonsultancy.privatepilottestprep',
 }
 
-// Every app is in the first submission wave.
+// The first submission wave: the 4 exam apps and the first 5 tool apps. FoundLocal (added November
+// 2026) is wave 2, so "wave1" is still those 9 apps, while "all" includes FoundLocal.
 const WAVE1 = [...Object.keys(EXAM_APPS), 'tidyquote', 'shiftledger', 'firstsip', 'minutebank', 'brrr']
 const LAST = []
 
@@ -91,11 +95,13 @@ function entries() {
   for (const [id, extra] of Object.entries(TOOLS)) {
     const www = path.join(root, id, 'dist')
     const manifest = readJson(path.join(www, 'manifest.webmanifest'))
-    list.push({ id, kind: 'tool', www, displayName: manifest.short_name || manifest.name, background: manifest.background_color, permissions: extra.permissions || {}, plugins: extra.plugins || FILES })
+    list.push({ id, kind: 'tool', bundleId: extra.bundleId, www, displayName: manifest.short_name || manifest.name, background: manifest.background_color, permissions: extra.permissions || {}, plugins: extra.plugins || FILES })
   }
   return list.map((e) => {
     const listing = readJson(path.join(root, 'app-store', e.id, 'listing.json'))
+    // Tool apps: com.keatingkonsultancy.<id>, unless TOOLS sets the bundle ID (FirstSip).
     const bundleId = e.bundleId ?? `com.keatingkonsultancy.${e.id.replace(/[^a-z0-9]/gi, '').toLowerCase()}`
+    if (listing.bundleId && listing.bundleId !== bundleId) throw new Error(`${e.id}: app-store/${e.id}/listing.json bundleId ${listing.bundleId} does not match ${bundleId}`)
     return {
       id: e.id,
       name: listing.name,
