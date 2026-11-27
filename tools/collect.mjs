@@ -38,6 +38,9 @@ const TOOLS = {
   shiftledger: { plugins: [...FILES, IAP] },
   firstsip: { plugins: [...FILES, '@capacitor/local-notifications', IAP] },
   minutebank: { plugins: [...FILES, '@capacitor/local-notifications', IAP] },
+  // FoundLocal: free, no in-app purchases yet, so no purchases plugin. Its website check calls
+  // Google's PageSpeed Insights API with fetch(); no plugin or permission is needed for that.
+  foundlocal: { plugins: [...FILES] },
   brrr: {
     plugins: [...FILES, '@capacitor/geolocation', IAP],
     permissions: {
