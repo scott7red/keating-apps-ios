@@ -133,6 +133,21 @@
     "kind": "tool"
   },
   {
+    "id": "foundlocal",
+    "name": "FoundLocal: Business Checkup",
+    "displayName": "FoundLocal",
+    "bundleId": "com.keatingkonsultancy.foundlocal",
+    "sku": "foundlocal",
+    "background": "#f3f6f8",
+    "permissions": {},
+    "plugins": [
+      "@capacitor/share",
+      "@capacitor/filesystem"
+    ],
+    "wave": 2,
+    "kind": "tool"
+  },
+  {
     "id": "brrr",
     "name": "BRRR Deal Analyzer",
     "displayName": "BRRR",
