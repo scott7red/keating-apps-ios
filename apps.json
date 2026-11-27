@@ -9,8 +9,7 @@
     "permissions": {},
     "plugins": [
       "@capacitor/share",
-      "@capacitor/filesystem",
-      "@capgo/native-purchases"
+      "@capacitor/filesystem"
     ],
     "wave": 1,
     "kind": "exam"
@@ -25,8 +24,7 @@
     "permissions": {},
     "plugins": [
       "@capacitor/share",
-      "@capacitor/filesystem",
-      "@capgo/native-purchases"
+      "@capacitor/filesystem"
     ],
     "wave": 1,
     "kind": "exam"
@@ -41,8 +39,7 @@
     "permissions": {},
     "plugins": [
       "@capacitor/share",
-      "@capacitor/filesystem",
-      "@capgo/native-purchases"
+      "@capacitor/filesystem"
     ],
     "wave": 1,
     "kind": "exam"
@@ -57,8 +54,7 @@
     "permissions": {},
     "plugins": [
       "@capacitor/share",
-      "@capacitor/filesystem",
-      "@capgo/native-purchases"
+      "@capacitor/filesystem"
     ],
     "wave": 1,
     "kind": "exam"

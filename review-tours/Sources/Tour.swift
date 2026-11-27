@@ -1,4 +1,7 @@
 import XCTest
+#if targetEnvironment(simulator)
+import StoreKitTest
+#endif
 
 /// The shared base of the App Review tours.
 ///
@@ -50,7 +53,23 @@ class Tour: XCTestCase {
         executionTimeAllowance = 3600
         try? FileManager.default.createDirectory(at: Tour.outDir, withIntermediateDirectories: true)
         mark("setup", name)
+        #if targetEnvironment(simulator)
+        // Only a tour with "storekit": true in tours.json has Review.storekit in its test bundle (made by
+        // review-tours/storekit.mjs from the app's in-app purchases). StoreKit then shows Apple's own sheets
+        // and completes purchases on the Mac, with no account and no money.
+        if let url = Bundle(for: Tour.self).url(forResource: "Review", withExtension: "storekit") {
+            let session = try SKTestSession(contentsOf: url)
+            session.resetToDefaultState()
+            session.disableDialogs = false
+            session.clearTransactions()
+            storeSession = session
+            mark("note", "StoreKit test session from Review.storekit")
+        }
+        #endif
     }
+
+    /// The local StoreKit test session, kept for the whole tour (see setUpWithError).
+    private var storeSession: Any?
 
     override func tearDownWithError() throws {
         if let run = testRun, !run.hasSucceeded {
@@ -643,6 +662,70 @@ class Tour: XCTestCase {
                     pause(1.5)
                     break
                 }
+            }
+        }
+    }
+
+    // MARK: - In-app purchases (for the tool apps' paywalls; the exam apps sell nothing in the app)
+
+    /// Apple's purchase sheet runs outside the app. Finds its confirm button in the app, in SpringBoard or in
+    /// the StoreKit UI service, leaves the sheet on screen for a moment, then taps it.
+    func confirmStorePurchase() {
+        let roots: [XCUIApplication] = [app, springboard, XCUIApplication(bundleIdentifier: "com.apple.ios.StoreKitUIService"),
+                                        XCUIApplication(bundleIdentifier: "com.apple.StoreKitUIService")]
+        let names = ["Purchase", "Buy", "Confirm", "Subscribe", "Pay", "OK"]
+        let predicate = NSPredicate(format: "label IN %@ OR identifier IN %@", names, names)
+        let deadline = Date().addingTimeInterval(25)
+        var shown = false
+        while Date() < deadline {
+            for root in roots {
+                let button = root.buttons.matching(predicate).firstMatch
+                if button.exists && button.isHittable {
+                    if !shown {
+                        shown = true
+                        mark("show", "App Store purchase sheet")
+                        dumpTree("purchase sheet")
+                        pause(2.5)
+                        continue
+                    }
+                    mark("note", "confirmed the purchase with \(button.label)")
+                    markTap(button.frame)
+                    button.tap()
+                    pause(2.0)
+                    // "You're all set" and similar.
+                    for root2 in roots {
+                        let ok = root2.buttons.matching(NSPredicate(format: "label IN %@", ["OK", "Done"])).firstMatch
+                        if ok.waitForExistence(timeout: 3) && ok.isHittable {
+                            pause(1.5)
+                            markTap(ok.frame)
+                            ok.tap()
+                            break
+                        }
+                    }
+                    return
+                }
+            }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        mark("note", "no App Store purchase sheet found")
+        dumpTree("no purchase sheet", force: true)
+        for root in roots.dropFirst() {
+            let text = root.debugDescription
+            try? text.write(to: Tour.outDir.appendingPathComponent("trees/purchase-\(root.hashValue).txt"), atomically: true, encoding: .utf8)
+        }
+    }
+
+    /// Restore Purchases can ask to sign in to the App Store. In the simulator's StoreKit test environment it does not.
+    func confirmStoreSignInIfAsked() {
+        let alert = springboard.alerts.firstMatch
+        if alert.waitForExistence(timeout: 3) {
+            mark("alert", alert.label)
+            dumpTree("restore alert", force: true)
+            pause(2.0)
+            let cancel = alert.buttons["Cancel"]
+            if cancel.exists {
+                markTap(cancel.frame)
+                cancel.tap()
             }
         }
     }

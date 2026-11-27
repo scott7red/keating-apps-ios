@@ -3,10 +3,11 @@
 # through it like a person, following the app's review notes and "App Review Videos.pdf". Nothing is added
 # to the app: the tour is a UI test that only exists on the build machine (review-tours/add-target.rb).
 #
-# It records in an iPhone simulator on the GitHub Mac, filmed with `simctl io recordVideo`. The exam apps buy
-# their exam through a local StoreKit configuration (made from review-tours/iap-products.json), so Apple's
-# purchase sheet appears and completes with no account and no money. (A Firebase Test Lab mode on real iPhones
-# was tried and dropped: see review-tours/NOTES.md.)
+# It records in an iPhone simulator on the GitHub Mac, filmed with `simctl io recordVideo`. A tour with
+# "storekit" in review-tours/tours.json gets a local StoreKit configuration (made from
+# review-tours/iap-products.json), so Apple's purchase sheet appears and completes with no account and no
+# money. Only the five tool apps have in-app purchases; the exam apps are paid downloads with nothing to buy.
+# (A Firebase Test Lab mode on real iPhones was tried and dropped: see review-tours/NOTES.md.)
 #
 # Start it from Actions > "Review videos" > "Run workflow", or push to the review-videos branch, which
 # records what review-tours/run.json lists. The videos are the run's artifacts (video-simulator-<app>).

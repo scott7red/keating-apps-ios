@@ -1,363 +1,6 @@
 {
-  "note": "Every in-app purchase and subscription of the 9 iPhone apps. Exams: one non-consumable per exam, prices set October 2026 (old price $29.99 each, kept as oldPrice). Tools: free download with a subscription group (monthly and/or yearly, 7-day free trial on yearly only, as an Apple introductory offer) plus a lifetime non-consumable that unlocks the same features. All prices are Apple price points in USD with the United States as base territory and the only availability. Family Sharing is off on every product. Display name 30 characters or fewer, description 45 or fewer.",
+  "note": "Every in-app purchase and subscription of the iPhone apps. The four exam coaches sell nothing in the app since November 2026 (paid downloads, every exam included); their 22 old per-exam products are listed under retiredExamProducts, to be removed from sale in App Store Connect. Tools: free download with a subscription group (monthly and/or yearly, 7-day free trial on yearly only, as an Apple introductory offer) plus a lifetime non-consumable that unlocks the same features. All prices are Apple price points in USD with the United States as base territory and the only availability. Family Sharing is off on every product. Display name 30 characters or fewer, description 45 or fewer.",
   "products": [
-    {
-      "appId": "real-estate-exam-prep",
-      "bundleId": "com.keatingkonsultancy.carealestateexamprep",
-      "productId": "com.keatingkonsultancy.carealestateexamprep.national_salesperson",
-      "type": "non-consumable",
-      "referenceName": "Real Estate: National Salesperson",
-      "displayName": "National Salesperson Exam",
-      "description": "Unlocks full prep for the national portion",
-      "price": "39.99",
-      "currency": "USD",
-      "tracks": [
-        "national"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "real-estate-exam-prep",
-      "bundleId": "com.keatingkonsultancy.carealestateexamprep",
-      "productId": "com.keatingkonsultancy.carealestateexamprep.ca_salesperson",
-      "type": "non-consumable",
-      "referenceName": "Real Estate: CA Salesperson",
-      "displayName": "CA Salesperson Exam",
-      "description": "Unlocks full prep for the CA salesperson exam",
-      "price": "39.99",
-      "currency": "USD",
-      "tracks": [
-        "california"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "real-estate-exam-prep",
-      "bundleId": "com.keatingkonsultancy.carealestateexamprep",
-      "productId": "com.keatingkonsultancy.carealestateexamprep.ca_broker",
-      "type": "non-consumable",
-      "referenceName": "Real Estate: CA Broker",
-      "displayName": "CA Broker Exam",
-      "description": "Unlocks full prep for the CA broker exam",
-      "price": "49.99",
-      "currency": "USD",
-      "tracks": [
-        "california-broker"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.life",
-      "type": "non-consumable",
-      "referenceName": "Insurance: Life (general)",
-      "displayName": "Life Insurance Exam",
-      "description": "Unlocks full prep for the life exam",
-      "price": "34.99",
-      "currency": "USD",
-      "tracks": [
-        "life"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.health",
-      "type": "non-consumable",
-      "referenceName": "Insurance: Accident & Health (general)",
-      "displayName": "Health Insurance Exam",
-      "description": "Unlocks full prep for the health exam",
-      "price": "34.99",
-      "currency": "USD",
-      "tracks": [
-        "health"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.life_health",
-      "type": "non-consumable",
-      "referenceName": "Insurance: Life & Health (general)",
-      "displayName": "Life & Health Exam",
-      "description": "Unlocks full prep for life and health exams",
-      "price": "44.99",
-      "currency": "USD",
-      "tracks": [
-        "life",
-        "health"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.property",
-      "type": "non-consumable",
-      "referenceName": "Insurance: Property (general)",
-      "displayName": "Property Insurance Exam",
-      "description": "Unlocks full prep for the property exam",
-      "price": "34.99",
-      "currency": "USD",
-      "tracks": [
-        "property"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.casualty",
-      "type": "non-consumable",
-      "referenceName": "Insurance: Casualty (general)",
-      "displayName": "Casualty Insurance Exam",
-      "description": "Unlocks full prep for the casualty exam",
-      "price": "34.99",
-      "currency": "USD",
-      "tracks": [
-        "casualty"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.property_casualty",
-      "type": "non-consumable",
-      "referenceName": "Insurance: Property & Casualty (general)",
-      "displayName": "Property & Casualty Exam",
-      "description": "Unlocks full prep for P&C exams",
-      "price": "44.99",
-      "currency": "USD",
-      "tracks": [
-        "property",
-        "casualty"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_life",
-      "type": "non-consumable",
-      "referenceName": "Insurance: CA Life Agent",
-      "displayName": "CA Life Agent Exam",
-      "description": "Unlocks full prep for the CA Life Agent exam",
-      "price": "34.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-life"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_health",
-      "type": "non-consumable",
-      "referenceName": "Insurance: CA Accident & Health Agent",
-      "displayName": "CA Accident & Health Exam",
-      "description": "Unlocks full prep for the CA A&H agent exam",
-      "price": "34.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-health"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_life_health",
-      "type": "non-consumable",
-      "referenceName": "Insurance: CA Life, Accident & Health Agent",
-      "displayName": "CA Life, Accident & Health",
-      "description": "Unlocks full prep for the CA L/A&H exam",
-      "price": "44.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-life-health"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "insurance-exam-prep",
-      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
-      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_property_casualty",
-      "type": "non-consumable",
-      "referenceName": "Insurance: CA Property & Casualty Broker-Agent",
-      "displayName": "CA Property & Casualty Exam",
-      "description": "Unlocks full prep for the CA P&C exam",
-      "price": "44.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-property-casualty"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "contractor-exam-prep",
-      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
-      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_law_business",
-      "type": "non-consumable",
-      "referenceName": "Contractor: CSLB Law & Business",
-      "displayName": "CSLB Law & Business Exam",
-      "description": "Unlocks full prep for CSLB Law & Business",
-      "price": "39.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-law-business"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "contractor-exam-prep",
-      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
-      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_c10_electrical",
-      "type": "non-consumable",
-      "referenceName": "Contractor: CA C-10 Electrical",
-      "displayName": "CA C-10 Electrical Contractor",
-      "description": "C-10 trade exam plus Law & Business",
-      "price": "59.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-c10-electrical",
-        "ca-law-business"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "contractor-exam-prep",
-      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
-      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_c36_plumbing",
-      "type": "non-consumable",
-      "referenceName": "Contractor: CA C-36 Plumbing",
-      "displayName": "CA C-36 Plumbing Contractor",
-      "description": "C-36 trade exam plus Law & Business",
-      "price": "59.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-c36-plumbing",
-        "ca-law-business"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "contractor-exam-prep",
-      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
-      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_b_general",
-      "type": "non-consumable",
-      "referenceName": "Contractor: CA B General Building",
-      "displayName": "CA B General Contractor",
-      "description": "B trade exam plus Law & Business",
-      "price": "59.99",
-      "currency": "USD",
-      "tracks": [
-        "ca-b-general",
-        "ca-law-business"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "contractor-exam-prep",
-      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
-      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.general_contractor",
-      "type": "non-consumable",
-      "referenceName": "Contractor: General (IRC & OSHA)",
-      "displayName": "General Contractor Exam",
-      "description": "Unlocks full prep for the GC exam (IRC, OSHA)",
-      "price": "39.99",
-      "currency": "USD",
-      "tracks": [
-        "general"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "contractor-exam-prep",
-      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
-      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.electrician",
-      "type": "non-consumable",
-      "referenceName": "Contractor: Journeyman Electrician (NEC)",
-      "displayName": "Journeyman Electrician Exam",
-      "description": "Unlocks full prep for NEC electrician exams",
-      "price": "39.99",
-      "currency": "USD",
-      "tracks": [
-        "electrical"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "contractor-exam-prep",
-      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
-      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.plumber",
-      "type": "non-consumable",
-      "referenceName": "Contractor: Journeyman Plumber (IPC & UPC)",
-      "displayName": "Journeyman Plumber Exam",
-      "description": "Unlocks full prep for IPC/UPC plumber exams",
-      "price": "39.99",
-      "currency": "USD",
-      "tracks": [
-        "plumbing"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "pilot-drone-exam-prep",
-      "bundleId": "com.keatingkonsultancy.privatepilottestprep",
-      "productId": "com.keatingkonsultancy.privatepilottestprep.private_pilot",
-      "type": "non-consumable",
-      "referenceName": "Pilot: FAA Private Pilot (PAR)",
-      "displayName": "Private Pilot Knowledge Test",
-      "description": "Unlocks full prep for the FAA PAR test",
-      "price": "39.99",
-      "currency": "USD",
-      "tracks": [
-        "private-pilot"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
-    {
-      "appId": "pilot-drone-exam-prep",
-      "bundleId": "com.keatingkonsultancy.privatepilottestprep",
-      "productId": "com.keatingkonsultancy.privatepilottestprep.part_107",
-      "type": "non-consumable",
-      "referenceName": "Pilot: FAA Part 107 (UAG)",
-      "displayName": "Part 107 Drone Pilot Test",
-      "description": "Unlocks full prep for the FAA UAG test",
-      "price": "29.99",
-      "currency": "USD",
-      "tracks": [
-        "drone-part-107"
-      ],
-      "oldPrice": "29.99",
-      "familySharing": false
-    },
     {
       "appId": "tidyquote",
       "bundleId": "com.keatingkonsultancy.tidyquote",
@@ -576,6 +219,387 @@
       "trial": null,
       "familySharing": false,
       "unlocks": "same as BRRR Pro"
+    }
+  ],
+  "retiredExamProducts": [
+    {
+      "appId": "real-estate-exam-prep",
+      "bundleId": "com.keatingkonsultancy.carealestateexamprep",
+      "productId": "com.keatingkonsultancy.carealestateexamprep.national_salesperson",
+      "type": "non-consumable",
+      "referenceName": "Real Estate: National Salesperson",
+      "displayName": "National Salesperson Exam",
+      "description": "Unlocks full prep for the national portion",
+      "price": "39.99",
+      "currency": "USD",
+      "tracks": [
+        "national"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "real-estate-exam-prep",
+      "bundleId": "com.keatingkonsultancy.carealestateexamprep",
+      "productId": "com.keatingkonsultancy.carealestateexamprep.ca_salesperson",
+      "type": "non-consumable",
+      "referenceName": "Real Estate: CA Salesperson",
+      "displayName": "CA Salesperson Exam",
+      "description": "Unlocks full prep for the CA salesperson exam",
+      "price": "39.99",
+      "currency": "USD",
+      "tracks": [
+        "california"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "real-estate-exam-prep",
+      "bundleId": "com.keatingkonsultancy.carealestateexamprep",
+      "productId": "com.keatingkonsultancy.carealestateexamprep.ca_broker",
+      "type": "non-consumable",
+      "referenceName": "Real Estate: CA Broker",
+      "displayName": "CA Broker Exam",
+      "description": "Unlocks full prep for the CA broker exam",
+      "price": "49.99",
+      "currency": "USD",
+      "tracks": [
+        "california-broker"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.life",
+      "type": "non-consumable",
+      "referenceName": "Insurance: Life (general)",
+      "displayName": "Life Insurance Exam",
+      "description": "Unlocks full prep for the life exam",
+      "price": "34.99",
+      "currency": "USD",
+      "tracks": [
+        "life"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.health",
+      "type": "non-consumable",
+      "referenceName": "Insurance: Accident & Health (general)",
+      "displayName": "Health Insurance Exam",
+      "description": "Unlocks full prep for the health exam",
+      "price": "34.99",
+      "currency": "USD",
+      "tracks": [
+        "health"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.life_health",
+      "type": "non-consumable",
+      "referenceName": "Insurance: Life & Health (general)",
+      "displayName": "Life & Health Exam",
+      "description": "Unlocks full prep for life and health exams",
+      "price": "44.99",
+      "currency": "USD",
+      "tracks": [
+        "life",
+        "health"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.property",
+      "type": "non-consumable",
+      "referenceName": "Insurance: Property (general)",
+      "displayName": "Property Insurance Exam",
+      "description": "Unlocks full prep for the property exam",
+      "price": "34.99",
+      "currency": "USD",
+      "tracks": [
+        "property"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.casualty",
+      "type": "non-consumable",
+      "referenceName": "Insurance: Casualty (general)",
+      "displayName": "Casualty Insurance Exam",
+      "description": "Unlocks full prep for the casualty exam",
+      "price": "34.99",
+      "currency": "USD",
+      "tracks": [
+        "casualty"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.property_casualty",
+      "type": "non-consumable",
+      "referenceName": "Insurance: Property & Casualty (general)",
+      "displayName": "Property & Casualty Exam",
+      "description": "Unlocks full prep for P&C exams",
+      "price": "44.99",
+      "currency": "USD",
+      "tracks": [
+        "property",
+        "casualty"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_life",
+      "type": "non-consumable",
+      "referenceName": "Insurance: CA Life Agent",
+      "displayName": "CA Life Agent Exam",
+      "description": "Unlocks full prep for the CA Life Agent exam",
+      "price": "34.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-life"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_health",
+      "type": "non-consumable",
+      "referenceName": "Insurance: CA Accident & Health Agent",
+      "displayName": "CA Accident & Health Exam",
+      "description": "Unlocks full prep for the CA A&H agent exam",
+      "price": "34.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-health"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_life_health",
+      "type": "non-consumable",
+      "referenceName": "Insurance: CA Life, Accident & Health Agent",
+      "displayName": "CA Life, Accident & Health",
+      "description": "Unlocks full prep for the CA L/A&H exam",
+      "price": "44.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-life-health"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "insurance-exam-prep",
+      "bundleId": "com.keatingkonsultancy.califehealthinsuranceexamprep",
+      "productId": "com.keatingkonsultancy.califehealthinsuranceexamprep.ca_property_casualty",
+      "type": "non-consumable",
+      "referenceName": "Insurance: CA Property & Casualty Broker-Agent",
+      "displayName": "CA Property & Casualty Exam",
+      "description": "Unlocks full prep for the CA P&C exam",
+      "price": "44.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-property-casualty"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "contractor-exam-prep",
+      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
+      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_law_business",
+      "type": "non-consumable",
+      "referenceName": "Contractor: CSLB Law & Business",
+      "displayName": "CSLB Law & Business Exam",
+      "description": "Unlocks full prep for CSLB Law & Business",
+      "price": "39.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-law-business"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "contractor-exam-prep",
+      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
+      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_c10_electrical",
+      "type": "non-consumable",
+      "referenceName": "Contractor: CA C-10 Electrical",
+      "displayName": "CA C-10 Electrical Contractor",
+      "description": "C-10 trade exam plus Law & Business",
+      "price": "59.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-c10-electrical",
+        "ca-law-business"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "contractor-exam-prep",
+      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
+      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_c36_plumbing",
+      "type": "non-consumable",
+      "referenceName": "Contractor: CA C-36 Plumbing",
+      "displayName": "CA C-36 Plumbing Contractor",
+      "description": "C-36 trade exam plus Law & Business",
+      "price": "59.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-c36-plumbing",
+        "ca-law-business"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "contractor-exam-prep",
+      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
+      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.ca_b_general",
+      "type": "non-consumable",
+      "referenceName": "Contractor: CA B General Building",
+      "displayName": "CA B General Contractor",
+      "description": "B trade exam plus Law & Business",
+      "price": "59.99",
+      "currency": "USD",
+      "tracks": [
+        "ca-b-general",
+        "ca-law-business"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "contractor-exam-prep",
+      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
+      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.general_contractor",
+      "type": "non-consumable",
+      "referenceName": "Contractor: General (IRC & OSHA)",
+      "displayName": "General Contractor Exam",
+      "description": "Unlocks full prep for the GC exam (IRC, OSHA)",
+      "price": "39.99",
+      "currency": "USD",
+      "tracks": [
+        "general"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "contractor-exam-prep",
+      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
+      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.electrician",
+      "type": "non-consumable",
+      "referenceName": "Contractor: Journeyman Electrician (NEC)",
+      "displayName": "Journeyman Electrician Exam",
+      "description": "Unlocks full prep for NEC electrician exams",
+      "price": "39.99",
+      "currency": "USD",
+      "tracks": [
+        "electrical"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "contractor-exam-prep",
+      "bundleId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep",
+      "productId": "com.keatingkonsultancy.cacontractorlawbusinessexamprep.plumber",
+      "type": "non-consumable",
+      "referenceName": "Contractor: Journeyman Plumber (IPC & UPC)",
+      "displayName": "Journeyman Plumber Exam",
+      "description": "Unlocks full prep for IPC/UPC plumber exams",
+      "price": "39.99",
+      "currency": "USD",
+      "tracks": [
+        "plumbing"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "pilot-drone-exam-prep",
+      "bundleId": "com.keatingkonsultancy.privatepilottestprep",
+      "productId": "com.keatingkonsultancy.privatepilottestprep.private_pilot",
+      "type": "non-consumable",
+      "referenceName": "Pilot: FAA Private Pilot (PAR)",
+      "displayName": "Private Pilot Knowledge Test",
+      "description": "Unlocks full prep for the FAA PAR test",
+      "price": "39.99",
+      "currency": "USD",
+      "tracks": [
+        "private-pilot"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
+    },
+    {
+      "appId": "pilot-drone-exam-prep",
+      "bundleId": "com.keatingkonsultancy.privatepilottestprep",
+      "productId": "com.keatingkonsultancy.privatepilottestprep.part_107",
+      "type": "non-consumable",
+      "referenceName": "Pilot: FAA Part 107 (UAG)",
+      "displayName": "Part 107 Drone Pilot Test",
+      "description": "Unlocks full prep for the FAA UAG test",
+      "price": "29.99",
+      "currency": "USD",
+      "tracks": [
+        "drone-part-107"
+      ],
+      "oldPrice": "29.99",
+      "familySharing": false,
+      "status": "remove from sale (November 2026): the app is now a $19.99 paid download with every exam included. Do not submit for review; do not delete (product IDs can never be reused)."
     }
   ]
 }

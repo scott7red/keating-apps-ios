@@ -13,8 +13,9 @@ Newest entries at the bottom of each section.
   type, system alerts, notifications). Writes `marks.tsv` (time, kind, detail) for post-processing.
 - `Sources/<App>Tour.swift`: one tour per app, following `app-store/<id>/review-notes.txt` section 1 and the
   step lists in `_tools/work/videos/build9.py` (source of "App Review Videos.pdf").
-- `storekit.mjs`: local StoreKit configuration for the exam apps, from `iap-products.json` (a copy of
-  `app-store/iap-products.json`).
+- `storekit.mjs`: local StoreKit configuration for an app with in-app purchases (the five tool apps), from
+  `iap-products.json` (a copy of `app-store/iap-products.json`; the exam apps' old products are under
+  `retiredExamProducts`, which it does not read). `Tour.swift` loads it when the tour sets `storekit`.
 - `postprocess.mjs`: trims to the Home Screen + icon tap, draws tap circles, speeds up waits with a visible caption,
   makes `sheet.jpg` (every 5 s), `steps.jpg` (end of each step), `last.jpg`, `info.json`.
 - `attach.mjs`: App Review attachment upload (reserve, PUT parts, commit with MD5). Dry run unless `--upload`.
@@ -68,3 +69,10 @@ One app at a time; Test Lab dropped (coordinator decision).
   removing Xcode 26's DYLD_INSERT_LIBRARIES=/usr/lib/libRPAC.dylib (absent on iOS 16); next: build with Xcode 26.2.
   Test Lab iOS devices: iphone14pro/11pro/8 (16.6), iphone16pro (18.3), iphonese3 (18.4, 26.3); no video on 18+.
 - Attachment dry run works: TidyQuote 1.0 is PREPARE_FOR_SUBMISSION with App Review Information present.
+- Nov 27: the exam apps became paid downloads with every exam included (no in-app purchases, no purchase plugin).
+  `ExamTour` no longer shows a free sample, lock, purchase sheet, purchase or Restore Purchases, and the exam tours
+  have no `storekit`; it now follows the new review notes (setup, guide, flashcards and glossary, practice with
+  explanations, a timed test and results, switching exams, Terms, Privacy, Help, deleting the profile). The StoreKit
+  session and the purchase-sheet helpers moved to `Tour.swift` for the tool apps. The tool tours still predate the
+  tool apps' in-app purchases: they have no paywall or Restore Purchases step and no `storekit`, and BRRR's Markets
+  step now meets the Pro lock on the free plan.

@@ -47,10 +47,13 @@ const TOOLS = {
   },
 }
 
-// The exam apps in the App Store: four industry apps, each selling its exams one by one as in-app
-// purchases. They use bundle IDs (and App Store Connect records) registered earlier for single-exam
+// The exam apps in the App Store: four industry apps, each a paid download with every exam included.
+// They sell nothing inside the app (no in-app purchases since November 2026, and the engine has no
+// purchase code), so they link only the share and file plugins, never the purchases plugin.
+// They use bundle IDs (and App Store Connect records) registered earlier for single-exam
 // apps, so the bundle ID is set here rather than derived from the id. The 25 single-exam apps stay on
 // the web only (exam-prep/apps) and are not built for the iPhone.
+const EXAM_PLUGINS = [...FILES]
 const EXAM_APPS = {
   'real-estate-exam-prep': 'com.keatingkonsultancy.carealestateexamprep',
   'insurance-exam-prep': 'com.keatingkonsultancy.califehealthinsuranceexamprep',
@@ -80,7 +83,7 @@ function entries() {
   for (const [id, bundleId] of Object.entries(EXAM_APPS)) {
     const app = readJson(path.join(root, 'exam-prep', 'apps', id, 'app.json'))
     if (app.bundleId !== bundleId) throw new Error(`${id}: app.json bundleId ${app.bundleId} does not match ${bundleId}`)
-    list.push({ id, kind: 'exam', bundleId, www: path.join(root, 'exam-prep', 'builds', id), displayName: app.shortName, background: app.theme.primary, permissions: {}, plugins: [...FILES, '@capgo/native-purchases'] })
+    list.push({ id, kind: 'exam', bundleId, www: path.join(root, 'exam-prep', 'builds', id), displayName: app.shortName, background: app.theme.primary, permissions: {}, plugins: [...EXAM_PLUGINS] })
   }
   for (const [id, extra] of Object.entries(TOOLS)) {
     const www = path.join(root, id, 'dist')
@@ -122,6 +125,9 @@ function copyWww(from, to) {
 
 const only = process.argv.slice(2)
 const all = entries()
+for (const e of all) {
+  if (e.kind === 'exam' && e.plugins.includes(IAP)) throw new Error(`${e.id}: the exam apps sell nothing in the app, so they must not link ${IAP}`)
+}
 for (const e of all) {
   if (only.length && !only.includes(e.id)) continue
   if (!fs.existsSync(path.join(e.www, 'index.html'))) throw new Error(`${e.id}: no build at ${e.www}`)

@@ -5,8 +5,9 @@
 #
 #   ruby review-tours/add-target.rb <appId> [path/to/Review.storekit]
 #
-# With a .storekit file (the exam apps), the file goes into the test bundle, where the tour
-# loads it with SKTestSession, and into the scheme's Run options.
+# With a .storekit file (an app whose tour sets "storekit" in tours.json; only the tool apps have
+# in-app purchases, the exam apps sell nothing in the app), the file goes into the test bundle,
+# where Tour.swift loads it with SKTestSession, and into the scheme's Run options.
 require 'json'
 require 'pathname'
 require 'xcodeproj'
