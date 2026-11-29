@@ -74,6 +74,17 @@ final class AudioRouter {
         return done
     }
 
+    /// Ends the current utterance now (the switch button). Returns its voiced length, or nil if nobody was talking.
+    func forceEnd() -> Double? {
+        lock.lock()
+        defer { lock.unlock() }
+        guard speaking else { return nil }
+        speaking = false
+        aboveSeconds = 0
+        belowSeconds = 0
+        return voicedSeconds
+    }
+
     func reset() {
         lock.lock()
         requests = []

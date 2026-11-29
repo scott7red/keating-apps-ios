@@ -1,7 +1,9 @@
 import SwiftUI
+import UIKit
 
 struct ConversationView: View {
     @StateObject private var engine = ConversationEngine()
+    @AppStorage(Prefs.autoSwitchKey) private var autoSwitch = false
 
     var body: some View {
         NavigationStack {
@@ -79,6 +81,12 @@ struct ConversationView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 10)
             .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
+            .overlay {
+                if !autoSwitch && engine.activeSpeaker == index {
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(index == 0 ? Color.accentColor : Color.orange, lineWidth: 3)
+                }
+            }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Speaker \(index + 1): \(lang?.name ?? "detect automatically")")
@@ -126,7 +134,9 @@ struct ConversationView: View {
             Text("Put the phone between you and tap Listen.")
                 .font(.headline)
                 .multilineTextAlignment(.center)
-            Text("The first voice sets Speaker 1's language and the next language heard sets Speaker 2. After that, each person's words are translated and read aloud in the other's language as soon as they stop talking.")
+            Text(autoSwitch
+                 ? "The first voice sets Speaker 1's language and the next language heard sets Speaker 2. After that, each person's words are translated and read aloud in the other's language as soon as they stop talking."
+                 : "Speaker 1 talks first. When it's the other person's turn, tap the big switch button. Each person's words are translated and read aloud in the other's language; languages are detected automatically, or tap a speaker to choose.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -152,6 +162,10 @@ struct ConversationView: View {
             }
             .padding(.horizontal, 4)
 
+            if !autoSwitch && engine.isRunning {
+                switchButton
+            }
+
             Button {
                 if engine.isRunning {
                     engine.stop()
@@ -174,9 +188,32 @@ struct ConversationView: View {
         .background(.bar)
     }
 
+    /// Big round button: it's the other person's turn now.
+    private var switchButton: some View {
+        let next = 1 - engine.activeSpeaker
+        let color = next == 0 ? Color.accentColor : Color.orange
+        return Button {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            engine.switchSpeaker()
+        } label: {
+            Image(systemName: "arrow.left.arrow.right")
+                .font(.system(size: 44, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 112, height: 112)
+                .background(color, in: Circle())
+                .shadow(color: color.opacity(0.35), radius: 10, y: 4)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Switch to Speaker \(next + 1)")
+        .padding(.vertical, 4)
+    }
+
     private var statusText: String {
+        let turn = engine.speakers[engine.activeSpeaker].map { " (\($0.shortName))" } ?? ""
         switch engine.phase {
         case .idle: return "Not listening"
+        case .listening where !autoSwitch: return "Speaker \(engine.activeSpeaker + 1)\(turn), go ahead…"
+        case .hearing where !autoSwitch: return "Hearing Speaker \(engine.activeSpeaker + 1)…"
         case .listening: return engine.speakers[1] == nil && engine.speakers[0] != nil ? "Listening for the second voice…" : "Listening…"
         case .hearing: return "Hearing someone…"
         case .working: return "Translating…"

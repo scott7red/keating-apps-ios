@@ -32,8 +32,11 @@ final class ConversationEngine: NSObject, ObservableObject, AVSpeechSynthesizerD
     @Published private(set) var liveText = ""
     @Published private(set) var level: Float = 0
     @Published var message: String?
+    /// Whose turn it is when speakers are switched with the button (the default).
+    @Published private(set) var activeSpeaker = 0
 
     var isRunning: Bool { phase != .idle }
+    private var openSpeaker = 0
 
     private let audioEngine = AVAudioEngine()
     private let router = AudioRouter()
@@ -80,7 +83,20 @@ final class ConversationEngine: NSObject, ObservableObject, AVSpeechSynthesizerD
     func clear() {
         lines.removeAll()
         liveText = ""
+        activeSpeaker = 0
         for i in 0..<2 where !pinned[i] { speakers[i] = nil }
+    }
+
+    /// The big switch button: finish what the current person was saying (translate it now) and
+    /// listen for the other person.
+    func switchSpeaker() {
+        if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
+        if !openAttempts.isEmpty {
+            let voiced = router.forceEnd() ?? 1
+            speechEnded(voicedSeconds: voiced)
+        }
+        activeSpeaker = 1 - activeSpeaker
+        liveText = ""
     }
 
     // MARK: Start and stop
@@ -199,6 +215,13 @@ final class ConversationEngine: NSObject, ObservableObject, AVSpeechSynthesizerD
     // MARK: Utterances
 
     private func candidateLanguages() -> [AppLanguage] {
+        if !Prefs.autoSwitch {
+            // Manual turns: listen only in the current person's language once it is known.
+            if let lang = speakers[activeSpeaker] { return [lang] }
+            let other = speakers[1 - activeSpeaker]
+            return AppLanguage.detectionCandidates(mandarin: Prefs.mandarin)
+                .filter { $0.spokenFamily != other?.spokenFamily }
+        }
         let known = speakers.compactMap { $0 }
         if known.count == 2 { return known }
         var list = known
@@ -253,6 +276,7 @@ final class ConversationEngine: NSObject, ObservableObject, AVSpeechSynthesizerD
             return
         }
         openAttempts = attempts
+        openSpeaker = activeSpeaker
         router.begin(attempts.map { $0.request })
         if phase == .listening { phase = .hearing }
         liveText = ""
@@ -272,7 +296,8 @@ final class ConversationEngine: NSObject, ObservableObject, AVSpeechSynthesizerD
             return
         }
         if phase == .hearing { phase = .working }
-        Task { await finish(group) }
+        let speaker = openSpeaker
+        Task { await finish(group, turnOf: speaker) }
     }
 
     private func updateLiveText() {
@@ -283,7 +308,7 @@ final class ConversationEngine: NSObject, ObservableObject, AVSpeechSynthesizerD
         if let best = candidates.max(by: { $0.1 < $1.1 }) { liveText = best.0 }
     }
 
-    private func finish(_ group: [Attempt]) async {
+    private func finish(_ group: [Attempt], turnOf turnSpeaker: Int) async {
         // Wait for the recognizers' final answers (usually a few hundred milliseconds).
         let deadline = Date().addingTimeInterval(2.0)
         while Date() < deadline, group.contains(where: { !$0.finished }) {
@@ -305,12 +330,22 @@ final class ConversationEngine: NSObject, ObservableObject, AVSpeechSynthesizerD
         }
         liveText = ""
 
-        guard let winner = best, winner.score > 0.12 else {
+        let minimumScore = group.count == 1 ? -0.5 : 0.12
+        guard let winner = best, winner.score > minimumScore else {
             if phase == .working || phase == .hearing { phase = .listening }
             return
         }
 
-        let speakerIndex = assignSpeaker(for: winner.attempt.language)
+        let speakerIndex: Int
+        if Prefs.autoSwitch {
+            speakerIndex = assignSpeaker(for: winner.attempt.language)
+        } else {
+            speakerIndex = turnSpeaker
+            if speakers[turnSpeaker] == nil {
+                speakers[turnSpeaker] = winner.attempt.language
+                retranslateWaitingLines()
+            }
+        }
         let language = speakers[speakerIndex] ?? winner.attempt.language
         let target = speakers[1 - speakerIndex]
         var line = ConversationLine(speaker: speakerIndex, language: language, original: winner.text,

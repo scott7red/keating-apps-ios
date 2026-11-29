@@ -32,6 +32,7 @@ struct SettingsView: View {
     @AppStorage(Prefs.speechRateKey) private var rate = 0.52
     @AppStorage(Prefs.silenceKey) private var silence = 0.7
     @AppStorage(Prefs.noiseReductionKey) private var noiseReduction = true
+    @AppStorage(Prefs.autoSwitchKey) private var autoSwitch = false
     @AppStorage(Prefs.mandarinRegionKey) private var mandarinRaw = AppLanguage.mandarinChina.rawValue
     @AppStorage(Prefs.cameraTargetKey) private var cameraTargetRaw = AppLanguage.english.rawValue
     @State private var homeLanguage: AppLanguage = .english
@@ -42,6 +43,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    Toggle("Switch speakers automatically", isOn: $autoSwitch)
                     Toggle("Read translations aloud", isOn: $speak)
                     VStack(alignment: .leading) {
                         Text("Voice speed")
@@ -65,7 +67,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Conversation")
                 } footer: {
-                    Text("A shorter pause makes translations faster; a longer one lets people finish their sentences. Noise reduction uses the iPhone's voice processing to filter out background sound. Changes apply the next time you tap Listen.")
+                    Text("With automatic switching off, tap the big switch button when it's the other person's turn. ") + Text("A shorter pause makes translations faster; a longer one lets people finish their sentences. Noise reduction uses the iPhone's voice processing to filter out background sound. Changes apply the next time you tap Listen.")
                 }
 
                 Section {

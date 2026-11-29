@@ -195,6 +195,7 @@ enum Prefs {
     static let speechRateKey = "speechRate"
     static let speakKey = "speakTranslations"
     static let noiseReductionKey = "noiseReduction"
+    static let autoSwitchKey = "autoSwitchSpeakers"
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -204,6 +205,7 @@ enum Prefs {
             speechRateKey: 0.52,
             speakKey: true,
             noiseReductionKey: true,
+            autoSwitchKey: false,
         ])
     }
 
@@ -214,4 +216,6 @@ enum Prefs {
     static var speechRate: Float { Float(max(0.35, min(0.65, UserDefaults.standard.double(forKey: speechRateKey)))) }
     static var speakTranslations: Bool { UserDefaults.standard.bool(forKey: speakKey) }
     static var noiseReduction: Bool { UserDefaults.standard.bool(forKey: noiseReductionKey) }
+    /// Off (default): the person whose turn it is is chosen with the switch button.
+    static var autoSwitch: Bool { UserDefaults.standard.bool(forKey: autoSwitchKey) }
 }
