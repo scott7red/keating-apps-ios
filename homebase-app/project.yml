@@ -42,8 +42,8 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIApplicationSupportsIndirectInputEvents: true
-        NSCameraUsageDescription: Home Base uses the camera when you take a photo for a unit's service record.
-        NSPhotoLibraryUsageDescription: Home Base lets you attach photos and invoices from your library to a service record.
+        NSCameraUsageDescription: Home Base uses the camera when you take a photo of a problem to report it, or for a service record.
+        NSPhotoLibraryUsageDescription: Home Base lets you attach photos and invoices from your library to a problem you report or to a service record.
 schemes:
   HomeBase:
     build:

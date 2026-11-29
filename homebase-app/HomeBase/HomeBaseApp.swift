@@ -3,9 +3,10 @@ import UIKit
 import WebKit
 
 /// Home Base by Plumbline: the iPhone app for plumbline-home-base.vercel.app.
-/// The web app is the product (properties, floors, units, service records, guests and cleaning);
-/// this shell adds a full-screen native container, pull to refresh, an offline screen, native
-/// confirmation dialogs, and opens outside links in Safari.
+/// The web app is the product (hotels, hospitals, stadiums and event centers, schools and residence halls:
+/// spaces, tickets, events, cleaning and service records); this shell adds a full-screen native container,
+/// pull to refresh, an offline screen, native confirmation dialogs, printing (the QR posters), and opens
+/// outside links in Safari.
 @main
 struct HomeBaseApp: App {
     var body: some Scene {
@@ -94,6 +95,12 @@ struct WebView: UIViewRepresentable {
         config.websiteDataStore = .default()
         config.allowsInlineMediaPlayback = true
         config.defaultWebpagePreferences.allowsContentJavaScript = true
+        // The page is told it is inside the app (it then offers email sign-in only: Google refuses to sign anyone
+        // in from an app's web view), and window.print(), which does nothing in a web view, is handed to iOS's
+        // own print sheet so the QR posters can be printed.
+        let bridge = "window.__hbApp = 1; window.print = function () { try { window.webkit.messageHandlers.hbPrint.postMessage('print'); } catch (e) {} };"
+        config.userContentController.addUserScript(WKUserScript(source: bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        config.userContentController.add(context.coordinator, name: "hbPrint")
 
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = context.coordinator
@@ -115,7 +122,7 @@ struct WebView: UIViewRepresentable {
     func updateUIView(_ webView: WKWebView, context: Context) {}
 
     @MainActor
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
         let model: WebModel
 
         init(model: WebModel) { self.model = model }
@@ -123,6 +130,22 @@ struct WebView: UIViewRepresentable {
         @objc func pulledToRefresh(_ sender: UIRefreshControl) {
             model.reload()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { sender.endRefreshing() }
+        }
+
+        // MARK: Printing
+
+        func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            // only the app's own page, in the main frame, may open the print sheet
+            guard message.name == "hbPrint", message.frameInfo.isMainFrame,
+                  let host = message.frameInfo.request.url?.host?.lowercased(), Site.inAppHosts.contains(host),
+                  let webView = model.webView else { return }
+            let info = UIPrintInfo(dictionary: nil)
+            info.outputType = .general
+            info.jobName = webView.title ?? "Home Base"
+            let printer = UIPrintInteractionController.shared
+            printer.printInfo = info
+            printer.printFormatter = webView.viewPrintFormatter()
+            printer.present(animated: true, completionHandler: nil)
         }
 
         // MARK: Navigation

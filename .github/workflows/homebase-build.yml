@@ -78,6 +78,10 @@ jobs:
       - name: Upload it to App Store Connect
         run: xcrun altool --upload-app --type ios --file "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 
+      # the people on the public TestFlight link get a build only once it is in their group
+      - name: Offer it to the public TestFlight testers
+        run: node tools/testflight-group.mjs com.plumblinems.homebase "${{ github.run_number }}.${{ github.run_attempt }}"
+
       - name: Keep the build log
         if: always()
         uses: actions/upload-artifact@v4
