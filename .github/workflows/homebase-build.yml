@@ -1,0 +1,92 @@
+name: Home Base build
+
+# Home Base (homebase-app/) is a native iPhone container for the Home Base web app. The Xcode project is generated with XcodeGen on the
+# build Mac, archived, signed by Xcode with the App Store Connect API key, and uploaded to TestFlight.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      ASC_KEY_ID: 5569LW6J78
+      ASC_ISSUER_ID: 1f8234e3-70ea-4ab2-a594-642551fac704
+      TEAM_ID: 9T738SVTZZ
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the App Store Connect key where Xcode looks for it
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "::error::The secret ASC_KEY_P8 is not set."; exit 1; }
+          mkdir -p "$RUNNER_TEMP/keys" ~/.appstoreconnect/private_keys
+          KEY="$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > "$KEY"
+          if ! grep -q -- "-----BEGIN PRIVATE KEY-----" "$KEY"; then
+            { echo "-----BEGIN PRIVATE KEY-----"; grep -v '^[[:space:]]*$' "$KEY"; echo "-----END PRIVATE KEY-----"; } > "$KEY.full"
+            mv "$KEY.full" "$KEY"
+          fi
+          openssl pkey -in "$KEY" -noout 2>/dev/null || { echo "::error::ASC_KEY_P8 is not a readable key."; exit 1; }
+          cp "$KEY" ~/.appstoreconnect/private_keys/
+          echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+
+      - name: Pick the newest Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          if [ -n "$XC" ]; then sudo xcode-select -s "$XC"; fi
+          xcodebuild -version
+
+      - name: Generate the Xcode project
+        working-directory: homebase-app
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build the app
+        working-directory: homebase-app
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project HomeBase.xcodeproj \
+            -scheme HomeBase \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/HomeBase.xcarchive" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }}.${{ github.run_attempt }} \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY=- \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            PROVISIONING_PROFILE_SPECIFIER= \
+            DEVELOPMENT_TEAM=$TEAM_ID 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*(deprecated|will be an error)|\*\* (ARCHIVE|BUILD)" || true
+          test -d "$RUNNER_TEMP/HomeBase.xcarchive" || { grep -E "error:" "$RUNNER_TEMP/build.log" | head -60; exit 1; }
+
+      - name: Sign it for the App Store
+        working-directory: homebase-app
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/HomeBase.xcarchive" \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Upload it to App Store Connect
+        run: xcrun altool --upload-app --type ios --file "$(ls "$RUNNER_TEMP"/export/*.ipa | head -1)" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Keep the build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homebase-build-log
+          path: ${{ runner.temp }}/build.log
+          if-no-files-found: ignore
+          retention-days: 5
+
+      - name: Remove the key from the build machine
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys" ~/.appstoreconnect/private_keys

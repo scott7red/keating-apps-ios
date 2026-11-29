@@ -19,3 +19,5 @@ native/ios/App/App/config.xml
 # TalkBridge: generated on the build Mac
 translator/TalkBridge.xcodeproj/
 translator/Generated/
+homebase-app/HomeBase.xcodeproj/
+homebase-app/Generated/
