@@ -29,6 +29,7 @@ final class CameraModel: ObservableObject {
 }
 
 /// Which languages the camera should read, with `first` given priority.
+@MainActor
 enum TextReading {
     static func recognitionLanguages(first: AppLanguage?) -> [String] {
         let supported = Set(DataScannerViewController.supportedTextRecognitionLanguages)
