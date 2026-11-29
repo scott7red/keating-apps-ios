@@ -21,3 +21,5 @@ translator/TalkBridge.xcodeproj/
 translator/Generated/
 homebase-app/HomeBase.xcodeproj/
 homebase-app/Generated/
+headcount-app/Headcount.xcodeproj/
+headcount-app/Generated/
