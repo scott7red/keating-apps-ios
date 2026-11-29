@@ -15,3 +15,7 @@ native/ios/App/App/config.xml
 *.pem
 *.key
 .DS_Store
+
+# TalkBridge: generated on the build Mac
+translator/TalkBridge.xcodeproj/
+translator/Generated/
