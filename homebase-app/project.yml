@@ -1,4 +1,5 @@
-# Home Base by Plumbline: native iPhone container for the Home Base web app (plumbline-home-base.vercel.app).
+# Bright Bulb by Plumbline Systems (called Home Base until 2026-12-10): native iPhone container for the Bright Bulb web app
+# (plumbline-home-base.vercel.app, also brightbulb-app.vercel.app). Bundle id and target name stay HomeBase so the App Store record is kept.
 # The Xcode project is generated on the build Mac with XcodeGen.
 name: HomeBase
 options:
@@ -32,7 +33,7 @@ targets:
     info:
       path: Generated/Info.plist
       properties:
-        CFBundleDisplayName: Home Base
+        CFBundleDisplayName: Bright Bulb
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
@@ -42,8 +43,9 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIApplicationSupportsIndirectInputEvents: true
-        NSCameraUsageDescription: Home Base uses the camera when you take a photo of a problem to report it, or for a service record.
-        NSPhotoLibraryUsageDescription: Home Base lets you attach photos and invoices from your library to a problem you report or to a service record.
+        NSCameraUsageDescription: Bright Bulb uses the camera when you take a photo or video of a problem to report it, or of a repair you did.
+        NSPhotoLibraryUsageDescription: Bright Bulb lets you attach photos, videos and invoices from your library to a problem you report or to a repair record.
+        NSMicrophoneUsageDescription: Bright Bulb uses the microphone only when you record a short video of a problem to report it.
 schemes:
   HomeBase:
     build:

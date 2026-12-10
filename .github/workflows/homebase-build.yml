@@ -1,6 +1,6 @@
-name: Home Base build
+name: Bright Bulb build (Home Base)
 
-# Home Base (homebase-app/) is a native iPhone container for the Home Base web app. The Xcode project is generated with XcodeGen on the
+# Bright Bulb, formerly Home Base (homebase-app/), is a native iPhone container for the Bright Bulb web app. The Xcode project is generated with XcodeGen on the
 # build Mac, archived, signed by Xcode with the App Store Connect API key, and uploaded to TestFlight.
 
 on:

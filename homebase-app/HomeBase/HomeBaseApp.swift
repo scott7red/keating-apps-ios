@@ -2,7 +2,8 @@ import SwiftUI
 import UIKit
 import WebKit
 
-/// Home Base by Plumbline: the iPhone app for plumbline-home-base.vercel.app.
+/// Bright Bulb by Plumbline Systems (Home Base until 2026-12-10): the iPhone app for plumbline-home-base.vercel.app
+/// (also served at brightbulb-app.vercel.app).
 /// The web app is the product (hotels, hospitals, stadiums and event centers, schools and residence halls:
 /// spaces, tickets, events, cleaning and service records); this shell adds a full-screen native container,
 /// pull to refresh, an offline screen, native confirmation dialogs, printing (the QR posters), and opens
@@ -21,6 +22,7 @@ enum Site {
     /// Hosts that load inside the app. Everything else opens in Safari or the right app.
     static let inAppHosts: Set<String> = [
         "plumbline-home-base.vercel.app",
+        "brightbulb-app.vercel.app",
         "busnkjixjfspfonrtkih.supabase.co",
     ]
 }
@@ -51,7 +53,7 @@ private struct OfflineView: View {
             Image(systemName: "wifi.exclamationmark")
                 .font(.system(size: 42))
                 .foregroundStyle(.secondary)
-            Text("Home Base can't connect")
+            Text("Bright Bulb can't connect")
                 .font(.headline)
             Text("Check your internet connection and try again.")
                 .font(.subheadline)
@@ -141,7 +143,7 @@ struct WebView: UIViewRepresentable {
                   let webView = model.webView else { return }
             let info = UIPrintInfo(dictionary: nil)
             info.outputType = .general
-            info.jobName = webView.title ?? "Home Base"
+            info.jobName = webView.title ?? "Bright Bulb"
             let printer = UIPrintInteractionController.shared
             printer.printInfo = info
             printer.printFormatter = webView.viewPrintFormatter()
