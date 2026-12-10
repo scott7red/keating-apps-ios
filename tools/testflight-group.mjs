@@ -5,6 +5,8 @@
 // Needs ASC_KEY_ID, ASC_ISSUER_ID and the key file at $ASC_KEY_PATH.
 // It never fails the run: the upload already worked. Anything it can't do is printed as a warning to finish by
 // hand in App Store Connect (TestFlight > the group > Builds > +).
+// Apple can call a build VALID a little before it lets anyone use it: the add then answers 404 "no resource of
+// type 'builds'" (seen 2026-12-10 on Home Base build 2.1). So each step is tried again for up to 10 minutes.
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 
@@ -12,6 +14,23 @@ const [bundleId, buildNumber, groupName = 'Public testers'] = process.argv.slice
 const { ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH } = process.env
 const warn = (m) => console.log(`::warning::${m}`)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const RETRY_WAIT = Number(process.env.TESTFLIGHT_RETRY_WAIT_MS ?? 30000)
+const RETRY_TRIES = 20
+
+// worth trying again: Apple not ready with the build yet (404 while it settles), rate limits, server errors
+const passing = (r) => r.status === 404 || r.status === 429 || r.status >= 500
+// runs call() until done(result) is true; tries again while again(result); gives back the last result
+async function retry(label, call, done, again = passing) {
+  let r
+  for (let i = 1; i <= RETRY_TRIES; i++) {
+    r = await call()
+    if (done(r)) return r
+    if (!again(r) || i === RETRY_TRIES) return r
+    console.log(`${label}: ${r.ok ? 'not ready yet' : `${r.status} ${r.why || ''}`} (try ${i}, again in ${RETRY_WAIT / 1000} s)`)
+    await sleep(RETRY_WAIT)
+  }
+  return r
+}
 
 const b64 = (v) => Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url')
 function token() {
@@ -55,19 +74,30 @@ try {
   const group = groups.json.data?.find((g) => g.attributes.name === groupName)
   if (!group) throw new Error(`no TestFlight group called "${groupName}" (groups: ${(groups.json.data ?? []).map((g) => g.attributes.name).join(', ') || 'none'})`)
 
-  const add = await api('POST', `/v1/betaGroups/${group.id}/relationships/builds`, { data: [{ type: 'builds', id: build.id }] })
+  // 409 = it is already in the group
+  const add = await retry(`Adding build ${buildNumber} to "${groupName}"`,
+    () => api('POST', `/v1/betaGroups/${group.id}/relationships/builds`, { data: [{ type: 'builds', id: build.id }] }),
+    (r) => r.ok || r.status === 409)
   if (!add.ok && add.status !== 409) throw new Error(`couldn't add the build to "${groupName}" (${add.status} ${add.why})`)
   console.log(`Build ${buildNumber} is in the "${groupName}" group.`)
 
   // outside testers get a build once Apple has passed it; a later build of a version already passed usually goes
-  // straight through, but it still has to be handed in
-  const detail = await api('GET', `/v1/builds/${build.id}/buildBetaDetail`)
-  const state = detail.json.data?.attributes.externalBuildState ?? 'unknown'
+  // straight through, but it still has to be handed in. Right after processing it can still read PROCESSING here.
+  const stateOf = (r) => r.json.data?.attributes.externalBuildState ?? 'unknown'
+  const detail = await retry(`Reading build ${buildNumber}'s TestFlight state`,
+    () => api('GET', `/v1/builds/${build.id}/buildBetaDetail`),
+    (r) => r.ok && stateOf(r) !== 'PROCESSING',
+    (r) => passing(r) || (r.ok && stateOf(r) === 'PROCESSING'))
+  const state = detail.ok ? stateOf(detail) : `unknown (${detail.status} ${detail.why})`
   console.log(`For outside testers it is: ${state}`)
   if (state === 'READY_FOR_BETA_SUBMISSION') {
-    const sub = await api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions', relationships: { build: { data: { type: 'builds', id: build.id } } } } })
+    const sub = await retry(`Sending build ${buildNumber} for the TestFlight review`,
+      () => api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions', relationships: { build: { data: { type: 'builds', id: build.id } } } } }),
+      (r) => r.ok)
     if (sub.ok) console.log('Sent to Apple for the TestFlight review. People on the public link get it once that passes.')
     else warn(`Build ${buildNumber} is in "${groupName}" but couldn't be sent for TestFlight review (${sub.status} ${sub.why}). Submit it in App Store Connect.`)
+  } else if (!['BETA_APPROVED', 'IN_BETA_TESTING', 'READY_FOR_BETA_TESTING', 'WAITING_FOR_BETA_REVIEW', 'IN_BETA_REVIEW'].includes(state)) {
+    warn(`Build ${buildNumber} is in "${groupName}", but for outside testers it is ${state}, so people on the public link may not get it. Check it in App Store Connect > TestFlight.`)
   }
 } catch (e) {
   warn(`The build uploaded, but it wasn't added to the public TestFlight group: ${e.message}. Add it by hand: App Store Connect > TestFlight > ${groupName} > Builds > +.`)
